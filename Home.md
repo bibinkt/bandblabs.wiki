@@ -38,7 +38,7 @@ The procedure above will create the required database 'SALESMANAGER', it will al
 
 Note:
 
-Database and table names are not case sensitive in Windows, and case sensitive in most varieties of Unix-Linux. Consequently MySQL which uses lower case schema and table names will not be able to see the schema and tables which are created upper case in Shopizer. If you get an exception of a table not being found and being displayed in lower case in the error message, you will have to specify this property in My.cnf.To resolve the issue set the lower_case_table_names to 1 in My.cnf configuration file 
+Database and table names are not case sensitive in Windows, and case sensitive in most varieties of Unix-Linux. Consequently MySQL which uses lower case schema and table names will not be able to see the schema and tables which are created upper case. If you get an exception of a table not being found and being displayed in lower case in the error message, you will have to specify this property in My.cnf.To resolve the issue set the lower_case_table_names to 1 in My.cnf configuration file 
 lower_case_table_names=1.
 
 **Search configuration**
@@ -47,13 +47,13 @@ Search functionality has been implemented on top of Elasticsearch (www.elasticse
 
 - Running search in local mode:
 
-By default Shopizer is configured to run in local mode, meaning that an embedded Elastic search server is created inside the main process which will create search indexes in the working directory of the JVM. 
-Edit sm-core/src/main/resources/spring/shopizer-search.xml and make sure the mode is local 
+By default it is configured to run in local mode, meaning that an embedded Elastic search server is created inside the main process which will create search indexes in the working directory of the JVM. 
+Edit sm-core/src/main/resources/spring/-search.xml and make sure the mode is local 
 <property name="mode" value="local"/>
 
 Running search on a seperate Elasticsearch cluster:
 
-edit sm-core/src/main/resources/spring/shopizer-search.xml and make sure the mode is remote. Also specify the ip address and port of the Elasticsearch cluster 
+edit sm-core/src/main/resources/spring/-search.xml and make sure the mode is remote. Also specify the ip address and port of the Elasticsearch cluster 
 
  <property name="mode" value="remote"/>
  <property name="clusterHost" value="127.0.0.1"/>
@@ -70,7 +70,7 @@ user=
 password=
 CMS configuration
 
-Shopizer stores images, files and content in the underlying CMS mplementation which is built on top of JBoss Infinispan. Infinispan is a distributed persistent caching system that can store files on disk or in a database. The content is also distributed across multiple nodes when configured in a cluster mode.Edit sm-core/src/main/resources/cms/infinispan_configuration.xml. 
+It stores images, files and content in the underlying CMS mplementation which is built on top of JBoss Infinispan. Infinispan is a distributed persistent caching system that can store files on disk or in a database. The content is also distributed across multiple nodes when configured in a cluster mode.Edit sm-core/src/main/resources/cms/infinispan_configuration.xml. 
 Change the file location to the desired path. By default files will be stored in the working directory.
 
 <property name="location" value="./infinispan/store"/>
@@ -80,12 +80,12 @@ TODO
 
 **Recaptcha configuration:**
 
-Shopizer uses Recaptcha https://www.google.com/recaptcha/intro/index.html (free) in various online forms such as customer registration form. That component requires a public and private key to be configured. Edit sm-shop/src/main/webapp/WEB-INF/spring/appServlet/shopizer-properties.xml.
+It uses Recaptcha https://www.google.com/recaptcha/intro/index.html (free) in various online forms such as customer registration form. That component requires a public and private key to be configured. Edit sm-shop/src/main/webapp/WEB-INF/spring/appServlet/-properties.xml.
 
- <prop key="shopizer.recapatcha_public_key">6Lc1Pe0SAAAAADQDlWbv3MYYj7lGEeCEanwC42bv</prop>
-<prop key="shopizer.recapatcha_private_key">6Lc1Pe0SAAAAAFMolDugwnZN9Xe3CnapokqoQjhg</prop>
+ <prop key=".recapatcha_public_key">6Lc1Pe0SAAAAADQDlWbv3MYYj7lGEeCEanwC42bv</prop>
+<prop key=".recapatcha_private_key">6Lc1Pe0SAAAAAFMolDugwnZN9Xe3CnapokqoQjhg</prop>
 Populate test data:
 
-It is possible to load test data in the initial startup, that will give an overview on how to configure an online store.Edit sm-shop/src/main/webapp/WEB-INF/spring/appServlet/shopizer-properties.xml.
+It is possible to load test data in the initial startup, that will give an overview on how to configure an online store.Edit sm-shop/src/main/webapp/WEB-INF/spring/appServlet/-properties.xml.
 
    < prop key="POPULATE_TEST_DATA">false</prop >
